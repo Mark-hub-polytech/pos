@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AirPods Sale | Премиум наушники</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0b0b0b;color:#fff;overflow-x:hidden;position:relative;}
+
+/* Header */
+header{
+  padding:30px 15px;
+  text-align:center;
+  background:linear-gradient(270deg,#007bff,#00ffee,#007bff);
+  background-size:600% 600%;
+  animation:gradientMove 15s ease infinite;
+}
+header h1{
+  font-size:1.8em;
+  color:#fff;
+  text-shadow:0 0 10px #00ffee;
+  margin-bottom:10px;
+}
+header p{
+  font-size:0.95em;
+  opacity:0.9;
+}
+@keyframes gradientMove {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Products */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:20px;
+  justify-items:center;
+  padding:30px 15px;
+  position:relative;
+  z-index:1;
+}
+.products canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+
+.card{
+  background:#111;
+  border-radius:16px;
+  overflow:hidden;
+  width:160px;
+  cursor:pointer;
+  opacity:0;
+  transform:translateY(50px);
+  transition:0.8s;
+  text-align:center;
+  position:relative;
+}
+.card.visible{opacity:1;transform:translateY(0);}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%;height:120px;object-fit:cover;}
+.card-content{padding:10px;}
+.card-content h3{font-size:1em;margin-bottom:5px;}
+.price{margin:5px 0;font-size:0.9em;}
+.old-price{text-decoration:line-through;color:#888;margin-right:5px;}
+.new-price{color:#00ffea;font-weight:bold;font-size:1em;}
+.buy-btn{
+  display:inline-block;
+  margin-top:8px;
+  background:#00ffea;
+  color:#000;
+  padding:6px 12px;
+  border-radius:8px;
+  font-weight:600;
+  text-decoration:none;
+  transition:0.3s;
+}
+.buy-btn:hover{background:#007bff;color:#fff;}
+
+/* Description popup */
+.desc{
+  position:absolute;
+  bottom:-100%;
+  left:0;
+  right:0;
+  background:#000;
+  border-top:2px solid #00ffea;
+  padding:10px;
+  text-align:left;
+  font-size:0.8em;
+  transition:0.4s ease;
+}
+.card.active .desc{
+  bottom:0;
+}
+
+/* Contact */
+.contact{
+  background:#111;
+  text-align:center;
+  padding:60px 20px;
+  position:relative;
+  overflow:hidden;
+  margin-top:40px;
+}
+.contact canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;}
+.contact h2{font-size:1.6em;margin-bottom:10px;color:#00ffea;z-index:2;position:relative;}
+.contact p{margin-bottom:20px;font-size:1em;opacity:0.8;z-index:2;position:relative;}
+.contact-btn{
+  background:#00ffea;
+  color:#000;
+  padding:10px 22px;
+  border-radius:12px;
+  font-weight:bold;
+  text-decoration:none;
+  transition:0.3s;
+  position:relative;
+  z-index:2;
+}
+.contact-btn:hover{background:#007bff;color:#fff;transform:scale(1.05);}
+
+/* Footer */
+footer{background:#111;color:#888;text-align:center;padding:20px;font-size:0.85em;}
+
+@media(max-width:600px){
+  header h1{font-size:1.4em;}
+  .card{width:45vw;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 Премиум AirPods со скидкой!</h1>
+  <p>На заказ — Premium Airpods Apple, всё новое!</p>
+</header>
+
+<section class="products">
+  <canvas id="products-canvas"></canvas>
+
+  <!-- AirPods Pro -->
+  <div class="card">
+    <img src="https://avatars.mds.yandex.net/i?id=67bb8efaf8042f5319d9df19cf60c42a_l-11004153-images-thumbs&n=13" alt="">
+    <div class="card-content">
+      <h3>AirPods Pro</h3>
+      <div class="price"><span class="old-price">14 000 тг</span><span class="new-price">4 990 тг</span></div>
+      <a href="#contact" class="buy-btn">Заказать</a>
+    </div>
+    <div class="desc">
+      • Premium качество<br>
+      • На заказ (в наличии нет)<br>
+      • Шнур не работает — поэтому дешевле<br>
+      • Всё остальное новое и исправное
+    </div>
+  </div>
+
+  <!-- AirPods 3 -->
+  <!-- <div class="card">
+    <img src="https://static.baza.farpost.ru/v/1744596092768_bulletin" alt="">
+    <div class="card-content">
+      <h3>AirPods 3</h3>
+      <div class="price"><span class="old-price">14 000 тг</span><span class="new-price">4 990 тг</span></div>
+      <a href="#contact" class="buy-btn">Заказать</a>
+    </div>
+    <div class="desc">
+      • Premium качество<br>
+      • На заказ (в наличии нет)<br>
+      • Шнур не работает — поэтому дешевле<br>
+      • Отличный звук и микрофон
+    </div>
+  </div> -->
+
+  <!-- AirPods Pro 2 -->
+  <div class="card">
+    <img src="https://avatars.mds.yandex.net/i?id=a63144a27b0664d41e32dc6c45751aa7aa90dd09-12421110-images-thumbs&n=13" alt="">
+    <div class="card-content">
+      <h3>AirPods Pro 2</h3>
+      <div class="price"><span class="old-price">14 000 тг</span><span class="new-price">7000 тг</span></div>
+      <a href="#contact" class="buy-btn">Заказать</a>
+    </div>
+    <div class="desc">
+      • Premium качество<br>
+      • На заказ (в наличии нет)<br>
+      • Шнур не работает — поэтому дешевле<br>
+      • Полностью рабочие наушники
+    </div>
+  </div>
+
+  <!-- AirPods 4 -->
+  <div class="card">
+    <img src="https://object.pscloud.io/cms/cms/Uploads/image_GYBoBv.png" alt="">
+    <div class="card-content">
+      <h3>AirPods 4</h3>
+      <div class="price"><span class="old-price">14 000 тг</span><span class="new-price">10 000 тг</span></div>
+      <a href="#contact" class="buy-btn">Заказать</a>
+    </div>
+    <div class="desc">
+      • Premium качество<br>
+      • На заказ (в наличии нет)<br>
+      • Всё новое, качественное устройство
+    </div>
+  </div>
+
+  <!-- AirPods 2 -->
+  <div class="card">
+    <img src="https://avatars.mds.yandex.net/i?id=b1d945ddaae2c7b3659df9d5722b1b3f_l-12813659-images-thumbs&n=13" alt="">
+    <div class="card-content">
+      <h3>AirPods 2</h3>
+      <div class="price"><span class="old-price">14 000 тг</span><span class="new-price">4 990 тг</span></div>
+      <a href="#contact" class="buy-btn">Заказать</a>
+    </div>
+    <div class="desc">
+      • Premium качество<br>
+      • На заказ (в наличии нет)<br>
+      • Шнур не работает — поэтому дешевле<br>
+      • Работают идеально
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <canvas id="contact-canvas"></canvas>
+  <h2>Связаться с нами</h2>
+  <p>Пишите прямо сейчас в WhatsApp — ответим мгновенно!</p>
+  <a href="https://wa.me/77054179557" target="_blank" class="contact-btn">Написать в WhatsApp</a>
+</section>
+
+<footer>
+© 2025 AirPods Store | Сделано с ❤️ в Казахстане | WhatsApp: +77054179557
+</footer>
+
+<script>
+// Появление карточек
+const cards=document.querySelectorAll('.card');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');}
+  });
+},{threshold:0.2});
+cards.forEach(c=>observer.observe(c));
+
+// Открытие описания при клике
+cards.forEach(card=>{
+  card.addEventListener('click',()=>{card.classList.toggle('active');});
+});
+
+// Canvas анимация
+function createParticles(canvas,color,count,speedY){
+  const ctx=canvas.getContext('2d');
+  let w,h,particles=[];
+  function resize(){
+    w=canvas.width=canvas.offsetWidth;
+    h=canvas.height=canvas.offsetHeight||400;
+    particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+1,d:Math.random()*1}));
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle=color;
+    ctx.beginPath();
+    particles.forEach(p=>{
+      ctx.moveTo(p.x,p.y);
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      p.y+=Math.sin(p.d)+speedY;
+      p.x+=Math.cos(p.d)*0.3;
+      if(p.y>h){p.y=0;p.x=Math.random()*w;}
+      if(p.x>w){p.x=0;}
+    });
+    ctx.fill();
+    requestAnimationFrame(draw);
+  }
+  resize();draw();
+  window.addEventListener('resize',resize);
+}
+createParticles(document.getElementById('products-canvas'),'rgba(0,255,234,0.5)',50,0.5);
+createParticles(document.getElementById('contact-canvas'),'rgba(0,255,234,0.5)',70,0.8);
+</script>
+</body>
+</html>
